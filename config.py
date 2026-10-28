@@ -212,6 +212,22 @@ class JobSettings(EnvSettings):
     )
 
 
+class SiteLimitSettings(EnvSettings):
+    # Day boundary for the daily usage reset of site limits ("Asia/Tehran", "UTC", ...).
+    timezone: str = Field(default="UTC", validation_alias="SITE_LIMIT_TIMEZONE")
+    # Throttling proxy (pg-site-limiter) as seen from each node.
+    limiter_address: str = Field(default="127.0.0.1", validation_alias="SITE_LIMITER_ADDRESS")
+    limiter_port: int = Field(default=10808, ge=1, le=65535, validation_alias="SITE_LIMITER_PORT")
+
+    @field_validator("timezone")
+    @classmethod
+    def validate_timezone(cls, value: str) -> str:
+        from zoneinfo import ZoneInfo
+
+        ZoneInfo(value)
+        return value
+
+
 database_settings = DatabaseSettings()
 server_settings = ServerSettings()
 dashboard_settings = DashboardSettings()
@@ -225,6 +241,7 @@ logging_settings = LoggingSettings()
 auth_settings = AuthSettings()
 usage_settings = UsageSettings()
 job_settings = JobSettings()
+site_limit_settings = SiteLimitSettings()
 
 if runtime_settings.debug and dashboard_settings.vite_base_api == "/":
     scheme = "https" if server_settings.has_ssl else "http"

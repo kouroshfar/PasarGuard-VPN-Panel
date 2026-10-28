@@ -15,6 +15,7 @@ from sqlalchemy.exc import DatabaseError, DataError, IntegrityError, Operational
 from sqlalchemy.sql.expression import Insert
 
 from app import on_shutdown, scheduler
+from app.core import site_limits
 from app.db import GetDB
 from app.db.base import engine
 from app.db.models import Admin, Node, NodeOutboundUsage, NodeUsage, NodeUserUsage, System, User
@@ -1156,6 +1157,8 @@ async def _record_node_usages_impl():
                 api_params[node_id] = []
             else:
                 api_params[node_id] = result
+
+        await site_limits.record_usages(api_params)
 
         # Calculate per-node totals
         node_totals = {
