@@ -72,7 +72,9 @@ git push --force-with-lease origin production && git push origin $NEW-custom.1
 
 ## Updating the Xray core
 
-Xray ships inside the stock `pasarguard/node` image, so it doesn't touch our changes:
+Xray ships inside the stock `pasarguard/node` image, so it doesn't touch our changes.
+**Policy:** we only take Xray updates that come with a PasarGuard node release; we don't install Xray binaries ourselves.
+When a new node release ships, update the node:
 
 ```bash
 cd /opt/pg-node && docker compose pull && docker compose up -d   # users reconnect after a few seconds
