@@ -1,0 +1,19 @@
+# Lives at /opt/pg-node/docker-compose.yml on the server.
+# API_KEY goes in /opt/pg-node/.env (never commit it).
+services:
+  node:
+    image: pasarguard/node:${NODE_IMAGE_TAG:-latest}
+    restart: always
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+    env_file: .env
+    environment:
+      SERVICE_PORT: 62050
+      SERVICE_PROTOCOL: "grpc"
+      PG_NODE_WG_HOST_ROUTING: "1"
+      SSL_CERT_FILE: "/var/lib/pg-node/certs/ssl_cert.pem"
+      SSL_KEY_FILE: "/var/lib/pg-node/certs/ssl_key.pem"
+      GENERATED_CONFIG_PATH: "/var/lib/pg-node/generated"
+    volumes:
+      - /var/lib/pg-node:/var/lib/pg-node

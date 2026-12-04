@@ -1,0 +1,11 @@
+# Lives at /opt/pasarguard/docker-compose.yml on the server.
+# Secrets and per-server values go in /opt/pasarguard/.env (never commit it).
+services:
+  pasarguard:
+    image: pasarguard-custom:${PANEL_IMAGE_TAG:-latest}
+    restart: always
+    env_file: .env
+    network_mode: host
+    volumes:
+      - /var/lib/pasarguard:/var/lib/pasarguard
+      - /etc/letsencrypt:/etc/letsencrypt:ro
